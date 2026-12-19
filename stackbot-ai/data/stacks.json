@@ -1,0 +1,167 @@
+[
+  {
+    "id": "produce-podcast",
+    "prompt": "Produce a podcast",
+    "title": "Zero-Cost Podcast Production Pipeline",
+    "setupTime": "12 min",
+    "nodes": [
+      {
+        "step": 1,
+        "role": "Research",
+        "toolId": "perplexity",
+        "alternativeToolIds": ["gemini", "notebooklm"],
+        "note": "Verify guest background and current facts"
+      },
+      {
+        "step": 2,
+        "role": "Script",
+        "toolId": "claude",
+        "alternativeToolIds": ["openai", "mistral"],
+        "note": "Outline cold open, questions, and transitions"
+      },
+      {
+        "step": 3,
+        "role": "Voice & Intro",
+        "toolId": "elevenlabs",
+        "alternativeToolIds": ["suno", "whisper"],
+        "note": "Generate host narration or sponsor reads"
+      },
+      {
+        "step": 4,
+        "role": "Edit & Cut",
+        "toolId": "descript",
+        "alternativeToolIds": ["capcut", "whisper"],
+        "note": "Remove filler words via text transcript"
+      },
+      {
+        "step": 5,
+        "role": "Cover & Clips",
+        "toolId": "canva",
+        "alternativeToolIds": ["ideogram", "midjourney"],
+        "note": "Export episode cover and social audiograms"
+      }
+    ]
+  },
+  {
+    "id": "ship-saas",
+    "prompt": "Ship a SaaS MVP",
+    "title": "Solo Founder SaaS MVP Stack",
+    "setupTime": "18 min",
+    "nodes": [
+      {
+        "step": 1,
+        "role": "UI Scaffold",
+        "toolId": "v0",
+        "alternativeToolIds": ["canva", "ideogram"],
+        "note": "Draft responsive Tailwind + React views"
+      },
+      {
+        "step": 2,
+        "role": "Codebase",
+        "toolId": "cursor",
+        "alternativeToolIds": ["github-copilot", "mistral"],
+        "note": "Implement API routes and database queries"
+      },
+      {
+        "step": 3,
+        "role": "Model API",
+        "toolId": "gemini",
+        "alternativeToolIds": ["ollama", "openai"],
+        "note": "Run structured JSON inference on free tier"
+      },
+      {
+        "step": 4,
+        "role": "Automation",
+        "toolId": "n8n",
+        "alternativeToolIds": ["zapier", "gemini"],
+        "note": "Handle onboarding emails and webhooks"
+      },
+      {
+        "step": 5,
+        "role": "Launch Deck",
+        "toolId": "gamma",
+        "alternativeToolIds": ["canva", "claude"],
+        "note": "Publish product overview and investor slides"
+      }
+    ]
+  },
+  {
+    "id": "write-thesis",
+    "prompt": "Write a thesis",
+    "title": "Source-Grounded Thesis & Literature Stack",
+    "setupTime": "8 min",
+    "nodes": [
+      {
+        "step": 1,
+        "role": "Discovery",
+        "toolId": "perplexity",
+        "alternativeToolIds": ["gemini", "openai"],
+        "note": "Locate primary papers with inline links"
+      },
+      {
+        "step": 2,
+        "role": "Synthesis",
+        "toolId": "notebooklm",
+        "alternativeToolIds": ["claude", "gemini"],
+        "note": "Query 40+ uploaded PDFs with exact citations"
+      },
+      {
+        "step": 3,
+        "role": "Drafting",
+        "toolId": "claude",
+        "alternativeToolIds": ["openai", "notion"],
+        "note": "Organize chapter arguments and tone"
+      },
+      {
+        "step": 4,
+        "role": "Defense Deck",
+        "toolId": "gamma",
+        "alternativeToolIds": ["canva", "notebooklm"],
+        "note": "Convert outline into clean defense slides"
+      }
+    ]
+  },
+  {
+    "id": "youtube-video",
+    "prompt": "Make a YouTube video",
+    "title": "Creator Video Production Pipeline",
+    "setupTime": "14 min",
+    "nodes": [
+      {
+        "step": 1,
+        "role": "Script",
+        "toolId": "claude",
+        "alternativeToolIds": ["openai", "mistral"],
+        "note": "Write hook, retention beats, and CTA"
+      },
+      {
+        "step": 2,
+        "role": "Voice",
+        "toolId": "elevenlabs",
+        "alternativeToolIds": ["suno", "whisper"],
+        "note": "Synthesize narration up to 10 min/mo free"
+      },
+      {
+        "step": 3,
+        "role": "Video B-Roll",
+        "toolId": "runway",
+        "alternativeToolIds": ["capcut", "descript"],
+        "note": "Generate establishing motion shots"
+      },
+      {
+        "step": 4,
+        "role": "Edit",
+        "toolId": "capcut",
+        "alternativeToolIds": ["descript", "runway"],
+        "note": "Add auto-captions and export 1080p clean"
+      },
+      {
+        "step": 5,
+        "role": "Publish",
+        "toolId": "ideogram",
+        "alternativeToolIds": ["canva", "midjourney"],
+        "note": "Design high-contrast thumbnail title"
+      }
+    ]
+  }
+]

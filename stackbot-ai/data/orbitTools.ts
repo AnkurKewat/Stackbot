@@ -1,0 +1,208 @@
+export type OrbitRingId = "inner" | "middle" | "outer";
+
+export interface OrbitTool {
+  id: string;
+  name: string;
+  brandKey: string;
+  category: string;
+  ring: OrbitRingId;
+  url: string;
+  freeVerified: boolean;
+}
+
+export const ORBIT_TOOLS: OrbitTool[] = [
+  // Inner ring: 5 icons (60s clockwise)
+  {
+    id: "openai",
+    name: "OpenAI",
+    brandKey: "openai",
+    category: "Writing & Chat",
+    ring: "inner",
+    url: "https://chatgpt.com",
+    freeVerified: true,
+  },
+  {
+    id: "anthropic",
+    name: "Anthropic",
+    brandKey: "anthropic",
+    category: "Writing & Code",
+    ring: "inner",
+    url: "https://claude.ai",
+    freeVerified: true,
+  },
+  {
+    id: "gemini",
+    name: "Google Gemini",
+    brandKey: "googlegemini",
+    category: "Research & API",
+    ring: "inner",
+    url: "https://aistudio.google.com",
+    freeVerified: true,
+  },
+  {
+    id: "perplexity",
+    name: "Perplexity",
+    brandKey: "perplexity",
+    category: "Research",
+    ring: "inner",
+    url: "https://www.perplexity.ai",
+    freeVerified: true,
+  },
+  {
+    id: "cursor",
+    name: "Cursor",
+    brandKey: "cursor",
+    category: "Coding",
+    ring: "inner",
+    url: "https://cursor.com",
+    freeVerified: true,
+  },
+
+  // Middle ring: 7 icons (90s counter-clockwise)
+  {
+    id: "midjourney",
+    name: "Midjourney",
+    brandKey: "midjourney",
+    category: "Design",
+    ring: "middle",
+    url: "https://www.midjourney.com",
+    freeVerified: false,
+  },
+  {
+    id: "github-copilot",
+    name: "GitHub Copilot",
+    brandKey: "githubcopilot",
+    category: "Coding",
+    ring: "middle",
+    url: "https://github.com/features/copilot",
+    freeVerified: true,
+  },
+  {
+    id: "runway",
+    name: "Runway",
+    brandKey: "runway",
+    category: "Video",
+    ring: "middle",
+    url: "https://runwayml.com",
+    freeVerified: true,
+  },
+  {
+    id: "elevenlabs",
+    name: "ElevenLabs",
+    brandKey: "elevenlabs",
+    category: "Audio",
+    ring: "middle",
+    url: "https://elevenlabs.io",
+    freeVerified: true,
+  },
+  {
+    id: "notion",
+    name: "Notion",
+    brandKey: "notion",
+    category: "Workspace",
+    ring: "middle",
+    url: "https://www.notion.com/product/ai",
+    freeVerified: false,
+  },
+  {
+    id: "huggingface",
+    name: "Hugging Face",
+    brandKey: "huggingface",
+    category: "Open Models",
+    ring: "middle",
+    url: "https://huggingface.co",
+    freeVerified: true,
+  },
+  {
+    id: "mistral",
+    name: "Mistral",
+    brandKey: "mistral",
+    category: "Coding & Chat",
+    ring: "middle",
+    url: "https://chat.mistral.ai",
+    freeVerified: true,
+  },
+
+  // Outer ring: 9 icons (130s clockwise)
+  {
+    id: "deepseek",
+    name: "DeepSeek",
+    brandKey: "deepseek",
+    category: "Reasoning",
+    ring: "outer",
+    url: "https://chat.deepseek.com",
+    freeVerified: true,
+  },
+  {
+    id: "stability",
+    name: "Stability AI",
+    brandKey: "stability",
+    category: "Image",
+    ring: "outer",
+    url: "https://stability.ai",
+    freeVerified: true,
+  },
+  {
+    id: "figma",
+    name: "Figma",
+    brandKey: "figma",
+    category: "UI Design",
+    ring: "outer",
+    url: "https://www.figma.com",
+    freeVerified: true,
+  },
+  {
+    id: "canva",
+    name: "Canva",
+    brandKey: "canva",
+    category: "Design",
+    ring: "outer",
+    url: "https://www.canva.com",
+    freeVerified: true,
+  },
+  {
+    id: "suno",
+    name: "Suno",
+    brandKey: "suno",
+    category: "Music",
+    ring: "outer",
+    url: "https://suno.com",
+    freeVerified: true,
+  },
+  {
+    id: "replit",
+    name: "Replit",
+    brandKey: "replit",
+    category: "Coding",
+    ring: "outer",
+    url: "https://replit.com",
+    freeVerified: true,
+  },
+  {
+    id: "vercel-v0",
+    name: "Vercel v0",
+    brandKey: "vercel",
+    category: "UI Builder",
+    ring: "outer",
+    url: "https://v0.dev",
+    freeVerified: true,
+  },
+  {
+    id: "grammarly",
+    name: "Grammarly",
+    brandKey: "grammarly",
+    category: "Writing",
+    ring: "outer",
+    url: "https://www.grammarly.com",
+    freeVerified: true,
+  },
+  {
+    id: "lovable",
+    name: "Lovable",
+    brandKey: "lovable",
+    category: "App Builder",
+    ring: "outer",
+    url: "https://lovable.dev",
+    freeVerified: true,
+  },
+];

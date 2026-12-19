@@ -1,0 +1,90 @@
+[
+  {
+    "id": "l-1",
+    "name": "Cursor Agent 2.0",
+    "brandKey": "cursor",
+    "description": "Multi-file background test execution and automated diff repair.",
+    "category": "Coding",
+    "launchedAgo": "14 min ago",
+    "isNew": true,
+    "freeTierStatus": "limited_free",
+    "limitText": "50 slow requests/mo"
+  },
+  {
+    "id": "l-2",
+    "name": "NotebookLM Interactive Audio",
+    "brandKey": "notebooklm",
+    "description": "Join audio overviews live to ask follow-up questions on your PDFs.",
+    "category": "Research",
+    "launchedAgo": "29 min ago",
+    "isNew": true,
+    "freeTierStatus": "verified_free",
+    "limitText": "100 notebooks free"
+  },
+  {
+    "id": "l-3",
+    "name": "n8n Agent Memory Nodes",
+    "brandKey": "n8n",
+    "description": "Persistent Postgres and Redis conversation memory in self-hosted flows.",
+    "category": "Automation",
+    "launchedAgo": "48 min ago",
+    "isNew": true,
+    "freeTierStatus": "verified_free",
+    "limitText": "Unlimited self-hosted"
+  },
+  {
+    "id": "l-4",
+    "name": "Runway Gen-4 Turbo",
+    "brandKey": "runway",
+    "description": "Faster 1080p keyframe-to-video rendering with camera path pins.",
+    "category": "Video",
+    "launchedAgo": "1 hr ago",
+    "isNew": false,
+    "freeTierStatus": "limited_free",
+    "limitText": "125 starter credits"
+  },
+  {
+    "id": "l-5",
+    "name": "ElevenLabs Scribe",
+    "brandKey": "elevenlabs",
+    "description": "Speaker-diarized transcription across 99 languages with word timestamps.",
+    "category": "Audio",
+    "launchedAgo": "2 hr ago",
+    "isNew": false,
+    "freeTierStatus": "limited_free",
+    "limitText": "10,000 chars/mo"
+  },
+  {
+    "id": "l-6",
+    "name": "Ideogram 3.0 Canvas",
+    "brandKey": "ideogram",
+    "description": "Color-palette locking and multi-ratio layout exports for posters.",
+    "category": "Design",
+    "launchedAgo": "3 hr ago",
+    "isNew": false,
+    "freeTierStatus": "limited_free",
+    "limitText": "10 credits/week"
+  },
+  {
+    "id": "l-7",
+    "name": "Midjourney Web Editor",
+    "brandKey": "midjourney",
+    "description": "Browser-based inpainting and retexture workflow without Discord.",
+    "category": "Design",
+    "launchedAgo": "5 hr ago",
+    "isNew": false,
+    "freeTierStatus": "paid_only",
+    "limitText": "From $10/mo"
+  },
+  {
+    "id": "l-8",
+    "name": "Mistral Codestral 25",
+    "brandKey": "mistral",
+    "description": "Low-latency fill-in-the-middle completions across 80+ languages.",
+    "category": "Coding",
+    "launchedAgo": "6 hr ago",
+    "isNew": false,
+    "freeTierStatus": "verified_free",
+    "limitText": "Free web & dev tier"
+  }
+]

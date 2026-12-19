@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-muted: #f3f2ee;
+  --ink: #111113;
+  --muted: #6b6b72;
+  --border: #e7e5e0;
+  --border-strong: #c8c5bd;
+  --verified: #0e7c4a;
+  --verified-bg: #ebf7f1;
+  --new: #e5681b;
+  --new-bg: #fdf2eb;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0b0b0d;
+  --surface: #131316;
+  --surface-muted: #1b1b20;
+  --ink: #ececee;
+  --muted: #9898a1;
+  --border: #242429;
+  --border-strong: #3c3c44;
+  --verified: #2fb376;
+  --verified-bg: rgba(14, 124, 74, 0.16);
+  --new: #eb7831;
+  --new-bg: rgba(229, 104, 27, 0.16);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.hero-wordmark {
+  font-size: clamp(56px, 10vw, 140px);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes wordmark-letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wordmark-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+  30% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(130%);
+  }
+}
+
+@keyframes spotlight-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-ring-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes orbit-icon-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes connector-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 180;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  58% {
+    opacity: 0.55;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+.orbit-ring-enter {
+  animation: orbit-ring-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orbit-icon-enter {
+  animation: orbit-icon-enter 360ms ease-out both;
+}
+
+.orbit-spin-cw {
+  will-change: transform;
+  animation: orbit-cw var(--orbit-duration, 60s) linear infinite;
+}
+
+.orbit-spin-ccw {
+  will-change: transform;
+  animation: orbit-ccw var(--orbit-duration, 60s) linear infinite;
+}
+
+.orbit-ring:hover .orbit-spin-cw,
+.orbit-ring:hover .orbit-spin-ccw,
+.orbit-ring:focus-within .orbit-spin-cw,
+.orbit-ring:focus-within .orbit-spin-ccw,
+.orbit-paused .orbit-spin-cw,
+.orbit-paused .orbit-spin-ccw {
+  animation-play-state: paused;
+}
+
+.orbit-parallax-layer {
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--px, 0px)),
+    calc(var(--my, 0) * var(--py, 0px)),
+    0
+  );
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wordmark-letter {
+  display: inline-block;
+  animation: wordmark-letter-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wordmark-sheen-bar {
+  animation: wordmark-sheen 1200ms cubic-bezier(0.22, 1, 0.36, 1) 260ms 1 both;
+}
+
+.hero-spotlight-fade {
+  animation: spotlight-fade 700ms ease-out both;
+}
+
+.orbit-connector-line {
+  stroke-dasharray: 180;
+  animation: connector-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:focus-visible {
+  outline: 2px solid var(--verified);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbit-spin-cw,
+  .orbit-spin-ccw,
+  .orbit-ring-enter,
+  .orbit-icon-enter,
+  .wordmark-letter,
+  .wordmark-sheen-bar,
+  .hero-spotlight-fade,
+  .orbit-connector-line {
+    animation: none !important;
+  }
+  .orbit-parallax-layer {
+    transform: none !important;
+  }
+}
