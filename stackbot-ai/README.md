@@ -7,7 +7,7 @@ Restrained, editorial product landing page, interactive AI tool discovery worksp
 - `src/app/` — App Router entry (`page.tsx`, auth routes `/login`, `/signup`, `/verify-email`, `/forgot-password`, `/reset-password`, protected routes `/account`, `/dashboard`, `/stacks/saved`, and `/api/*`).
 - `src/auth.config.ts` & `src/auth.ts` — Auth.js v5 (Credentials + Google OAuth, JWT session versioning for immediate multi-device revocation, `httpOnly`/`SameSite=Lax` cookies).
 - `src/middleware.ts` — Edge route protection for `/account`, `/dashboard`, `/stacks/saved` and guest redirects on `/login` and `/signup`.
-- `src/lib/` — `prisma.ts`, `password.ts` (Argon2id), `tokens.ts` (SHA-256 hashed single-use tokens), `email.ts` (provider-agnostic Resend wrapper), `rate-limit.ts` (Upstash Redis + dev in-memory fallback), `security.ts` (strict same-origin `callbackUrl` & CSRF origin checks), `validation.ts` (Zod schemas), and `data.ts`.
+- `src/lib/` — `prisma.ts`, `password.ts` (Node.js `crypto.scrypt`), `tokens.ts` (SHA-256 hashed single-use tokens), `email.ts` (provider-agnostic Resend wrapper), `rate-limit.ts` (Upstash Redis + dev in-memory fallback), `security.ts` (strict same-origin `callbackUrl` & CSRF origin checks), `validation.ts` (Zod schemas), and `data.ts`.
 - `src/emails/` — React Email templates (`VerifyEmail`, `WelcomeEmail`, `ResetPasswordEmail`, `PasswordChangedEmail`, `ExistingAccountEmail`) with plain-text fallbacks and dark-mode support.
 - `prisma/` — `schema.prisma` (SQLite dev fallback) and `schema.postgresql.prisma` (production PostgreSQL).
 - `data/` — Typed mock JSON datasets (`tools.json`, `launches.json`, `stacks.json`, `orbitTools.ts`).
@@ -49,7 +49,7 @@ Without `RESEND_API_KEY`, all verification and reset emails (including clickable
 ## Testing
 
 ```bash
-npm test         # Vitest unit tests (tokens, argon2, rate limits, callbackUrl, Zod)
+npm test         # Vitest unit tests (tokens, scrypt, rate limits, callbackUrl, Zod)
 npm run test:e2e # Playwright E2E auth flows (install browsers once: npx playwright install chromium)
 npm run lint
 npm run build

@@ -60,11 +60,12 @@ describe("security & validation helpers", () => {
 });
 
 describe("password hashing & tokens", () => {
-  it("hashes and verifies passwords with argon2id", async () => {
+  it("hashes and verifies passwords with scrypt", async () => {
     const hash = await hashPassword("SuperSecurePass123!");
-    expect(hash.startsWith("$argon2id$")).toBe(true);
+    expect(hash.startsWith("scrypt$")).toBe(true);
     expect(await verifyPassword(hash, "SuperSecurePass123!")).toBe(true);
     expect(await verifyPassword(hash, "wrong-password")).toBe(false);
+    expect(await verifyPassword("$argon2id$v=19$m=65536,t=3,p=1$legacy$hash", "SuperSecurePass123!")).toBe(false);
   });
 
   it("hashes tokens with SHA-256 and enforces constant-time compare", () => {

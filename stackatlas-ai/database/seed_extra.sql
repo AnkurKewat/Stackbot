@@ -1,4 +1,4 @@
-USE stackatlas_ai;
+TablesUSE stackatlas_ai;
 
 -- Extra seed: tools 17..28. Run AFTER schema.sql. Not re-runnable on its own
 -- (explicit IDs); re-run schema.sql (with DROP TABLE IF EXISTS) first to reset.

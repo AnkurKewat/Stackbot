@@ -14,9 +14,6 @@ const cspDirectives = [
 ].join("; ");
 
 const nextConfig = {
-  experimental: {
-    serverComponentsExternalPackages: ["argon2"],
-  },
   async headers() {
     return [
       {
