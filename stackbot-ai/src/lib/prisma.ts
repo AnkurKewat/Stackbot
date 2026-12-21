@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 
-if (!process.env.DATABASE_URL) {
-  process.env.DATABASE_URL = "file:./dev.db";
+if (process.env.NODE_ENV === "production" && !process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL environment variable is required in production.");
 }
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
