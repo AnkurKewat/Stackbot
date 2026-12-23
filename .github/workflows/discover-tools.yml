@@ -1,0 +1,34 @@
+﻿name: Discover New AI Tools (PR Review)
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run tool discovery script
+        working-directory: backend
+        run: node scripts/discover-tools.cjs
+
+      - name: Open Pull Request for review
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "chore: propose new AI tools for catalog"
+          branch: auto/new-ai-tools
+          delete-branch: true
+          title: "Review: New AI Tools Found"
+          body: |
+            Automated discovery found new candidate tools for `backend/data/tools.json`.
+            Review the diff below and click **Merge pull request** to approve them.
+            Once merged, `sync-tools.yml` will automatically push them to Railway MySQL.
