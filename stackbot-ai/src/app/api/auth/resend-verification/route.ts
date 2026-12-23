@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createVerificationToken } from "@/lib/tokens";
-import { dispatchEmailAsync, sendVerificationEmail } from "@/lib/email";
+import { sendVerificationEmail } from "@/lib/email";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp, isSameOriginRequest } from "@/lib/security";
 import { resendVerificationSchema } from "@/lib/validation";
@@ -36,7 +36,16 @@ export async function POST(req: Request) {
   const user = await prisma.user.findUnique({ where: { email } });
   if (user && !user.emailVerified) {
     const { rawToken } = await createVerificationToken(user.email, "EMAIL_VERIFY");
-    dispatchEmailAsync(() => sendVerificationEmail(user.email, user.name, rawToken));
+    try {
+      await sendVerificationEmail(user.email, user.name, rawToken);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error("[RESEND VERIFY FAILED]", err);
+      return NextResponse.json(
+        { ok: false, error: `Verification email failed: ${msg}` },
+        { status: 502 }
+      );
+    }
   }
 
   return NextResponse.json({
