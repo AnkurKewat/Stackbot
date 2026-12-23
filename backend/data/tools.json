@@ -2579,5 +2579,150 @@
     "task_slugs": [
       "automation"
     ]
+  },
+  {
+    "id": 85,
+    "name": "ai-character",
+    "slug": "ai-character",
+    "tagline": "Design an ai character card (name, traits, voice, scenario) and export roleplay prompts with the AI Character CLI. Try t",
+    "description": "Design an ai character card (name, traits, voice, scenario) and export roleplay prompts with the AI Character CLI. Try the live card preview, validator and JSON export.",
+    "website_url": "https://hawerjamon.github.io/ai-character/",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2026-12-23T14:21:46.101Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 175+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "desktop-app",
+    "slug": "desktop-app",
+    "tagline": "Turn any website into a lightweight desktop app config — window size, tray, shortcuts and build command — with the Deskt",
+    "description": "Turn any website into a lightweight desktop app config — window size, tray, shortcuts and build command — with the Desktop App CLI. Try the live window configurator.",
+    "website_url": "https://vunokfertoas.github.io/desktop-app/",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2026-12-23T14:21:46.101Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 66+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "image-generation",
+    "slug": "image-generation",
+    "tagline": "Pick a diffusion stack, tune steps/CFG/seed presets and export a reproducible image generation params card with the Imag",
+    "description": "Pick a diffusion stack, tune steps/CFG/seed presets and export a reproducible image generation params card with the Image Generation CLI — live parameter lab.",
+    "website_url": "https://zaserbinomk.github.io/image-generation/",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2026-12-23T14:21:46.101Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 66+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "codex",
+    "slug": "codex",
+    "tagline": "Inspect codex skills, score an inventory built from a bundled CSV and generate task harness templates with the Codex CLI",
+    "description": "Inspect codex skills, score an inventory built from a bundled CSV and generate task harness templates with the Codex CLI. Try the live skill table and harness builder.",
+    "website_url": "https://joranemla.github.io/codex/",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2026-12-23T14:21:46.101Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 63+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
+  },
+  {
+    "id": 89,
+    "name": "ai-video",
+    "slug": "ai-video",
+    "tagline": "Turn one topic into an ai video shot list, scene prompts and an exportable storyboard CSV with this pure-Python CLI. No ",
+    "description": "Turn one topic into an ai video shot list, scene prompts and an exportable storyboard CSV with this pure-Python CLI. No API key — try the live storyboard timeline.",
+    "website_url": "https://khang99kl.github.io/ai-video/",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2026-12-23T14:21:46.101Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 62+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
   }
 ]
