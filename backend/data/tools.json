@@ -2579,5 +2579,165 @@
     "task_slugs": [
       "automation"
     ]
+  },
+  {
+    "id": 16,
+    "slug": "ai-character",
+    "name": "ai-character",
+    "tagline": "No-code automation connecting thousands of everyday apps",
+    "description": "Design an ai character card (name, traits, voice, scenario) and export roleplay prompts with the AI Character CLI. Try the live card preview, validator and JSON export.",
+    "website_url": "https://zapier.com",
+    "pricing_tier": "freemium",
+    "free_tier_limits": "Free tier with limited monthly tasks and single-step zaps",
+    "starting_price": "Paid plans scaling by task volume",
+    "best_for": "Non-coders and ops teams automating routine app-to-app tasks",
+    "status": "published",
+    "source": "curated",
+    "created_at": "2026-12-20T14:44:26.000Z",
+    "is_featured": false,
+    "pros": [
+      "Huge app integration catalog",
+      "Fast setup without coding",
+      "Reliable for simple business triggers"
+    ],
+    "cons": [
+      "Task pricing can get costly at scale",
+      "Less flexible for custom code logic than custom APIs/n8n"
+    ],
+    "tasks": [
+      "Workflow Automation"
+    ],
+    "task_slugs": [
+      "automation"
+    ],
+    "url": "https://hawerjamon.github.io/ai-character/"
+  },
+  {
+    "id": 16,
+    "slug": "desktop-app",
+    "name": "desktop-app",
+    "tagline": "No-code automation connecting thousands of everyday apps",
+    "description": "Turn any website into a lightweight desktop app config — window size, tray, shortcuts and build command — with the Desktop App CLI. Try the live window configurator.",
+    "website_url": "https://zapier.com",
+    "pricing_tier": "freemium",
+    "free_tier_limits": "Free tier with limited monthly tasks and single-step zaps",
+    "starting_price": "Paid plans scaling by task volume",
+    "best_for": "Non-coders and ops teams automating routine app-to-app tasks",
+    "status": "published",
+    "source": "curated",
+    "created_at": "2026-12-20T14:44:26.000Z",
+    "is_featured": false,
+    "pros": [
+      "Huge app integration catalog",
+      "Fast setup without coding",
+      "Reliable for simple business triggers"
+    ],
+    "cons": [
+      "Task pricing can get costly at scale",
+      "Less flexible for custom code logic than custom APIs/n8n"
+    ],
+    "tasks": [
+      "Workflow Automation"
+    ],
+    "task_slugs": [
+      "automation"
+    ],
+    "url": "https://vunokfertoas.github.io/desktop-app/"
+  },
+  {
+    "id": 16,
+    "slug": "image-generation",
+    "name": "image-generation",
+    "tagline": "No-code automation connecting thousands of everyday apps",
+    "description": "Pick a diffusion stack, tune steps/CFG/seed presets and export a reproducible image generation params card with the Image Generation CLI — live parameter lab.",
+    "website_url": "https://zapier.com",
+    "pricing_tier": "freemium",
+    "free_tier_limits": "Free tier with limited monthly tasks and single-step zaps",
+    "starting_price": "Paid plans scaling by task volume",
+    "best_for": "Non-coders and ops teams automating routine app-to-app tasks",
+    "status": "published",
+    "source": "curated",
+    "created_at": "2026-12-20T14:44:26.000Z",
+    "is_featured": false,
+    "pros": [
+      "Huge app integration catalog",
+      "Fast setup without coding",
+      "Reliable for simple business triggers"
+    ],
+    "cons": [
+      "Task pricing can get costly at scale",
+      "Less flexible for custom code logic than custom APIs/n8n"
+    ],
+    "tasks": [
+      "Workflow Automation"
+    ],
+    "task_slugs": [
+      "automation"
+    ],
+    "url": "https://zaserbinomk.github.io/image-generation/"
+  },
+  {
+    "id": 16,
+    "slug": "codex",
+    "name": "codex",
+    "tagline": "No-code automation connecting thousands of everyday apps",
+    "description": "Inspect codex skills, score an inventory built from a bundled CSV and generate task harness templates with the Codex CLI. Try the live skill table and harness builder.",
+    "website_url": "https://zapier.com",
+    "pricing_tier": "freemium",
+    "free_tier_limits": "Free tier with limited monthly tasks and single-step zaps",
+    "starting_price": "Paid plans scaling by task volume",
+    "best_for": "Non-coders and ops teams automating routine app-to-app tasks",
+    "status": "published",
+    "source": "curated",
+    "created_at": "2026-12-20T14:44:26.000Z",
+    "is_featured": false,
+    "pros": [
+      "Huge app integration catalog",
+      "Fast setup without coding",
+      "Reliable for simple business triggers"
+    ],
+    "cons": [
+      "Task pricing can get costly at scale",
+      "Less flexible for custom code logic than custom APIs/n8n"
+    ],
+    "tasks": [
+      "Workflow Automation"
+    ],
+    "task_slugs": [
+      "automation"
+    ],
+    "url": "https://joranemla.github.io/codex/"
+  },
+  {
+    "id": 16,
+    "slug": "ai-video",
+    "name": "ai-video",
+    "tagline": "No-code automation connecting thousands of everyday apps",
+    "description": "Turn one topic into an ai video shot list, scene prompts and an exportable storyboard CSV with this pure-Python CLI. No API key — try the live storyboard timeline.",
+    "website_url": "https://zapier.com",
+    "pricing_tier": "freemium",
+    "free_tier_limits": "Free tier with limited monthly tasks and single-step zaps",
+    "starting_price": "Paid plans scaling by task volume",
+    "best_for": "Non-coders and ops teams automating routine app-to-app tasks",
+    "status": "published",
+    "source": "curated",
+    "created_at": "2026-12-20T14:44:26.000Z",
+    "is_featured": false,
+    "pros": [
+      "Huge app integration catalog",
+      "Fast setup without coding",
+      "Reliable for simple business triggers"
+    ],
+    "cons": [
+      "Task pricing can get costly at scale",
+      "Less flexible for custom code logic than custom APIs/n8n"
+    ],
+    "tasks": [
+      "Workflow Automation"
+    ],
+    "task_slugs": [
+      "automation"
+    ],
+    "url": "https://khang99kl.github.io/ai-video/"
   }
 ]
