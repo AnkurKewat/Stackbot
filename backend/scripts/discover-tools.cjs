@@ -4,7 +4,6 @@ const path = require("path");
 const TOOLS_PATH = path.join(__dirname, "..", "data", "tools.json");
 
 async function fetchCandidates() {
-  // Fetch newly created AI tool repositories from the last 7 days with at least 20 stars
   const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
     .toISOString()
     .slice(0, 10);
@@ -28,8 +27,21 @@ async function fetchCandidates() {
   return (data.items || []).map((repo) => ({
     name: repo.name,
     slug: repo.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-    url: repo.homepage || repo.html_url,
-    description: repo.description || `Open-source AI tool (${repo.stargazers_count} stars on GitHub).`
+    tagline: (repo.description || `Open-source AI tool (${repo.stargazers_count} GitHub stars)`).slice(0, 120),
+    description: repo.description || `Open-source AI tool (${repo.stargazers_count} stars on GitHub).`,
+    website_url: repo.homepage || repo.html_url,
+    pricing_tier: "open_source",
+    free_tier_limits: "Open-source (free to self-host or use locally)",
+    starting_price: "$0",
+    best_for: "Developers and AI builders exploring open-source tools",
+    status: "published",
+    source: "github-discovery",
+    created_at: new Date().toISOString(),
+    is_featured: false,
+    pros: ["Open-source on GitHub", `Gained ${repo.stargazers_count}+ stars recently`],
+    cons: ["Newly discovered — review documentation and setup requirements"],
+    tasks: ["Coding & Software Dev"],
+    task_slugs: ["coding"]
   }));
 }
 
@@ -41,24 +53,24 @@ async function main() {
     tools.flatMap((t) => [
       (t.name || "").toLowerCase().trim(),
       (t.slug || "").toLowerCase().trim(),
-      (t.url || "").toLowerCase().trim(),
+      (t.website_url || t.url || "").toLowerCase().trim(),
     ]).filter(Boolean)
   );
 
-  const template = tools[tools.length - 1] || {};
+  let nextId = tools.reduce((max, t) => Math.max(max, Number(t.id) || 0), 0) + 1;
   const candidates = await fetchCandidates();
   const added = [];
 
   for (const item of candidates) {
     const keyName = (item.name || "").toLowerCase().trim();
     const keySlug = (item.slug || "").toLowerCase().trim();
-    const keyUrl = (item.url || "").toLowerCase().trim();
+    const keyUrl = (item.website_url || "").toLowerCase().trim();
 
     if (!keyName || existingKeys.has(keyName) || (keySlug && existingKeys.has(keySlug)) || (keyUrl && existingKeys.has(keyUrl))) {
       continue;
     }
 
-    const newEntry = { ...structuredClone(template), ...item };
+    const newEntry = { id: nextId++, ...item };
     tools.push(newEntry);
     added.push(newEntry.name);
 
