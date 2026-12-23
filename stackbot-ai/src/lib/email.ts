@@ -28,7 +28,7 @@ function getResend(): Resend | null {
  * In development without RESEND_API_KEY, logs the plain-text email and action link to the server console.
  */
 export async function sendEmail({ to, subject, react, text }: SendEmailInput): Promise<void> {
-  const from = process.env.EMAIL_FROM || "StackBot AI <no-reply@stackbot.ai>";
+  const from = process.env.EMAIL_FROM || "StackBot AI <onboarding@resend.dev>";
   const resend = getResend();
 
   if (!resend) {
