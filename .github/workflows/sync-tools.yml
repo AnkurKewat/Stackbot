@@ -1,5 +1,10 @@
 ﻿name: Sync AI Tools Catalog
 on:
+  push:
+    branches:
+      - master
+    paths:
+      - backend/data/tools.json
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
