@@ -3,16 +3,34 @@ const path = require("path");
 
 const TOOLS_PATH = path.join(__dirname, "..", "data", "tools.json");
 
-// Replace or extend this function with your real source (RSS feed, API, Product Hunt, GitHub, etc.)
 async function fetchCandidates() {
-  return [
-    // Example candidate format matching your tools.json structure:
-    // {
-    //   name: "Example AI Tool",
-    //   slug: "example-ai-tool",
-    //   url: "https://example.com"
-    // }
-  ];
+  // Fetch newly created AI tool repositories from the last 7 days with at least 20 stars
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+
+  const query = encodeURIComponent(`topic:ai-tools created:>${since} stars:>20`);
+  const endpoint = `https://api.github.com/search/repositories?q=${query}&sort=stars&order=desc&per_page=5`;
+
+  const res = await fetch(endpoint, {
+    headers: {
+      "User-Agent": "Stackbot-Tool-Discovery",
+      "Accept": "application/vnd.github+json"
+    }
+  });
+
+  if (!res.ok) {
+    throw new Error(`GitHub API error: ${res.status} ${res.statusText}`);
+  }
+
+  const data = await res.json();
+
+  return (data.items || []).map((repo) => ({
+    name: repo.name,
+    slug: repo.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    url: repo.homepage || repo.html_url,
+    description: repo.description || `Open-source AI tool (${repo.stargazers_count} stars on GitHub).`
+  }));
 }
 
 async function main() {
@@ -40,7 +58,6 @@ async function main() {
       continue;
     }
 
-    // Clone the structure of an existing entry so required fields stay valid
     const newEntry = { ...structuredClone(template), ...item };
     tools.push(newEntry);
     added.push(newEntry.name);
