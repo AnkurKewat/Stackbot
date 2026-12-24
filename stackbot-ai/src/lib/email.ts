@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { Resend } from "resend";
+import nodemailer, { type Transporter } from "nodemailer";
 import { render } from "@react-email/render";
 import { VerifyEmail } from "@/emails/VerifyEmail";
 import { WelcomeEmail } from "@/emails/WelcomeEmail";
@@ -15,45 +15,61 @@ export interface SendEmailInput {
   text: string;
 }
 
-let resendClient: Resend | null = null;
-function getResend(): Resend | null {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return null;
-  if (!resendClient) resendClient = new Resend(key);
-  return resendClient;
+let cachedTransporter: Transporter | null = null;
+let cachedAuthKey = "";
+
+function getGmailTransport(): { transporter: Transporter; user: string } | null {
+  const user = process.env.GMAIL_USER?.trim();
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+  if (!user || !pass) return null;
+
+  const authKey = `${user}:${pass}`;
+  if (!cachedTransporter || cachedAuthKey !== authKey) {
+    cachedTransporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user,
+        pass,
+      },
+    });
+    cachedAuthKey = authKey;
+  }
+
+  return { transporter: cachedTransporter, user };
 }
 
 /**
- * Provider-agnostic email transport. Swap Resend here for SMTP/Nodemailer with zero caller changes.
- * In development without RESEND_API_KEY, logs the plain-text email and action link to the server console.
+ * Provider-agnostic email transport backed by Gmail SMTP via Nodemailer.
+ * In development without GMAIL_USER / GMAIL_APP_PASSWORD, logs the plain-text
+ * email and action link to the server console.
  */
 export async function sendEmail({ to, subject, react, text }: SendEmailInput): Promise<void> {
-  const from = process.env.EMAIL_FROM || "StackBot AI <onboarding@resend.dev>";
-  const resend = getResend();
+  const gmail = getGmailTransport();
+  const from =
+    process.env.EMAIL_FROM ||
+    (gmail ? `StackBot AI <${gmail.user}>` : "StackBot AI <no-reply@stackbot.ai>");
 
-  if (!resend) {
+  if (!gmail) {
     if (process.env.NODE_ENV !== "production") {
       console.info(
         `\n[DEV EMAIL] To: ${to}\nSubject: ${subject}\nFrom: ${from}\n---\n${text}\n---\n`
       );
       return;
     }
-    console.warn(`[EMAIL] RESEND_API_KEY missing in production; skipped email to ${to}`);
+    console.warn(
+      `[EMAIL] GMAIL_USER or GMAIL_APP_PASSWORD missing in production; skipped email to ${to}`
+    );
     return;
   }
 
   const html = await render(react);
-  const { error } = await resend.emails.send({
+  await gmail.transporter.sendMail({
     from,
     to,
     subject,
     html,
     text,
   });
-
-  if (error) {
-    throw new Error(`Email delivery failed: ${error.message}`);
-  }
 }
 
 export function dispatchEmailAsync(task: () => Promise<void>) {
