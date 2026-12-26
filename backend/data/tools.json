@@ -2724,5 +2724,92 @@
     "task_slugs": [
       "coding"
     ]
+  },
+  {
+    "id": 90,
+    "name": "SymHost",
+    "slug": "symhost",
+    "tagline": "Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Lo",
+    "description": "Your Personal AI Operating System: AI Town Desktop & iOS 26 Liquid Glass Cockpit, 3-Pane Concurrent Agent Workbench & Local SQLite FTS5 Memory · 个人 AI 系统：AI 小镇多机与随身总控、三栏并发工作台与跨模型长期记忆库",
+    "website_url": "https://github.com/Mukicheung/SymHost",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2026-12-26T08:11:09.596Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 211+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "AnywhereMCP",
+    "slug": "anywheremcp",
+    "tagline": "A lightweight, self-hosted MCP gateway built in Rust. Connect AI agents from web or desktop clients to your development ",
+    "description": "A lightweight, self-hosted MCP gateway built in Rust. Connect AI agents from web or desktop clients to your development machines, servers, and VPS through secure tunnels, with configurable permissions, human approvals, shared memory, and extensible automation.",
+    "website_url": "https://github.com/farrashaykar/AnywhereMCP",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2026-12-26T08:11:09.596Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 100+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "threads-mcp-spring-ai",
+    "slug": "threads-mcp-spring-ai",
+    "tagline": "MCP server for Meta Threads API built with Java 21, Spring Boot and Spring AI. Manage posts, replies, conversations and ",
+    "description": "MCP server for Meta Threads API built with Java 21, Spring Boot and Spring AI. Manage posts, replies, conversations and analytics.",
+    "website_url": "https://letenkov.github.io/threads-mcp-spring-ai/",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2026-12-26T08:11:09.596Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 23+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
   }
 ]
