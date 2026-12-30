@@ -23,25 +23,47 @@ export function ToolDirectorySection({
   );
   const [source, setSource] = useState<"mysql" | "fallback">(initialSource);
   const [refreshing, setRefreshing] = useState(false);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
   const [category, setCategory] = useState<"All" | ToolCategory>("All");
   const [search, setSearch] = useState("");
   const [freeOnly, setFreeOnly] = useState(false);
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
+    setRefreshError(null);
     try {
       const res = await fetch("/api/tools", { cache: "no-store" });
-      if (!res.ok) return;
+      if (!res.ok) {
+        let message = `Failed to refresh tools (HTTP ${res.status}).`;
+        try {
+          const errBody = (await res.json()) as { error?: unknown };
+          if (typeof errBody?.error === "string" && errBody.error.trim()) {
+            message = errBody.error;
+          }
+        } catch {
+          // non-JSON error body
+        }
+        setRefreshError(message);
+        return;
+      }
+
       const data = (await res.json()) as {
-        tools?: AiTool[];
+        tools?: unknown;
         source?: "mysql" | "fallback";
       };
-      if (Array.isArray(data.tools) && data.tools.length > 0) {
-        setAllTools(data.tools);
-        setSource(data.source ?? "mysql");
+
+      if (Array.isArray(data?.tools) && data.tools.length > 0) {
+        setAllTools(data.tools as AiTool[]);
+        setSource(data.source === "mysql" ? "mysql" : "fallback");
+      } else {
+        setRefreshError("No tools were returned from the server. Keeping the existing list.");
       }
-    } catch {
-      // keep existing list
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message
+          ? `Unable to refresh tools: ${err.message}`
+          : "Unable to refresh tools right now. Please try again.";
+      setRefreshError(msg);
     } finally {
       setRefreshing(false);
     }
@@ -175,6 +197,23 @@ export function ToolDirectorySection({
                 </button>
               )}
             </div>
+
+            {refreshError && (
+              <div
+                role="alert"
+                aria-live="polite"
+                className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-control border border-fresh/30 bg-fresh-bg px-3.5 py-2.5 text-xs text-ink"
+              >
+                <p>{refreshError}</p>
+                <button
+                  type="button"
+                  onClick={() => setRefreshError(null)}
+                  className="font-semibold text-ink underline underline-offset-2"
+                >
+                  Dismiss
+                </button>
+              </div>
+            )}
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <AnimatePresence mode="popLayout">
