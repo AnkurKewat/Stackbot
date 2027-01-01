@@ -7,6 +7,7 @@ import { ALL_CATEGORIES, getTools } from "@/lib/data";
 import { EASE_OUT } from "@/lib/motion";
 import type { AiTool, ToolCategory } from "@/types/stackbot";
 import { FreeTierBadge } from "@/components/ui/Badge";
+import { hasBrandIcon } from "@/components/ui/LogoTile";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { normalizeToolUrl } from "@/lib/tool-icon";
 
@@ -72,12 +73,27 @@ export function ToolDirectorySection({
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return allTools.filter((t) => {
-      if (category !== "All" && t.category !== category) return false;
-      if (freeOnly && t.freeTierStatus === "paid_only") return false;
-      if (q && !`${t.name} ${t.tagline} ${t.category}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
+    return allTools
+      .filter((t) => {
+        if (category !== "All" && t.category !== category) return false;
+        if (freeOnly && t.freeTierStatus === "paid_only") return false;
+        if (q && !`${t.name} ${t.tagline} ${t.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        // Prioritize well-known verified tools with brand icons, valid URLs, and complete taglines.
+        const aScore =
+          (hasBrandIcon(a.brandKey) ? 4 : 0) +
+          (normalizeToolUrl(a.url) ? 2 : 0) +
+          (a.tagline.trim().length >= 25 ? 1 : 0);
+        const bScore =
+          (hasBrandIcon(b.brandKey) ? 4 : 0) +
+          (normalizeToolUrl(b.url) ? 2 : 0) +
+          (b.tagline.trim().length >= 25 ? 1 : 0);
+        if (aScore !== bScore) return bScore - aScore;
+        if (a.rating !== b.rating) return b.rating - a.rating;
+        return a.name.localeCompare(b.name);
+      });
   }, [allTools, category, freeOnly, search]);
 
   return (

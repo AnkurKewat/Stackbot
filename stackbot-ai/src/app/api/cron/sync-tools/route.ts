@@ -45,6 +45,50 @@ function slugify(value: string): string {
     .slice(0, 120);
 }
 
+const UPPER_ACRONYMS = new Set([
+  "ai",
+  "api",
+  "cli",
+  "llm",
+  "llms",
+  "mcp",
+  "ocr",
+  "pdf",
+  "rag",
+  "sdk",
+  "sql",
+  "stt",
+  "tts",
+  "ui",
+  "ux",
+]);
+
+function formatToolDisplayName(rawName: string): string {
+  const trimmed = rawName.trim();
+  if (!trimmed) return "";
+
+  // Keep names that already use deliberate mixed casing and have no slug separators.
+  const hasMixedCase = /[a-z]/.test(trimmed) && /[A-Z]/.test(trimmed);
+  const hasSeparator = /[-_]/.test(trimmed);
+  if (hasMixedCase && !hasSeparator) {
+    return trimmed.slice(0, 150);
+  }
+
+  return trimmed
+    .split(/[\s\-_]+/)
+    .filter(Boolean)
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (UPPER_ACRONYMS.has(lower)) return lower.toUpperCase();
+      if (/^[a-z0-9]+$/i.test(word)) {
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      }
+      return word;
+    })
+    .join(" ")
+    .slice(0, 150);
+}
+
 function normalizeUrl(value: string | null | undefined): string {
   const normalized = normalizeToolUrl(value);
   if (!normalized) return "";
@@ -197,13 +241,16 @@ export async function GET(req: Request) {
     const candidates = await fetchGitHubCandidates();
 
     for (const repo of candidates) {
-      const name = String(repo.name ?? "").trim().slice(0, 150);
-      const slug = slugify(name);
+      const rawName = String(repo.name ?? "").trim();
+      const rawDescription = String(repo.description ?? "").replace(/\s+/g, " ").trim();
+      const slug = slugify(rawName);
+      const name = formatToolDisplayName(rawName);
       const normalizedUrl = normalizeToolUrl(repo.homepage) ?? normalizeToolUrl(repo.html_url);
       const websiteUrl = normalizedUrl ? normalizedUrl.slice(0, 255) : "";
       const normUrl = normalizeUrl(websiteUrl);
 
-      if (!name || !slug || !normalizedUrl || !normUrl || normalizedUrl.length > 255) {
+      // Quality gate: skip missing/short descriptions (< 25 chars) and invalid URLs.
+      if (!name || !slug || rawDescription.length < 25 || !normalizedUrl || !normUrl || normalizedUrl.length > 255) {
         skipped += 1;
         continue;
       }
@@ -216,16 +263,8 @@ export async function GET(req: Request) {
       // Resolved for observability/logging; current MySQL tools table has no icon_url/logo_url columns.
       const iconUrl = getToolIconUrl(normalizedUrl, slug);
 
-      const tagline = (
-        repo.description || `Open-source AI tool (${repo.stargazers_count} GitHub stars)`
-      )
-        .trim()
-        .slice(0, 255);
-      const description = (
-        repo.description || `Open-source AI tool (${repo.stargazers_count} stars on GitHub).`
-      )
-        .trim()
-        .slice(0, 20000);
+      const tagline = rawDescription.slice(0, 255);
+      const description = rawDescription.slice(0, 20000);
 
       const createRes = await fetchWithTimeout(
         `${apiBase}/api/admin/tools`,

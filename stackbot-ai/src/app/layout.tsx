@@ -22,10 +22,56 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+function resolveAppUrl(): string {
+  const fallback = "https://stackbot-zeta.vercel.app";
+  const raw = process.env.APP_URL?.trim();
+  if (!raw) return fallback;
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return fallback;
+  }
+}
+
+const appUrl = resolveAppUrl();
+const siteTitle = "StackBot AI — Verified AI Tool Discovery & Stack Builder";
+const siteDescription =
+  "Verified AI tools & real free-tier limits — updated automatically every day. Discover tools, check quotas, and build ready-to-use workflows.";
+
 export const metadata: Metadata = {
-  title: "StackBot AI — Verified AI Tool Discovery & Stack Builder",
-  description:
-    "Track newly launched AI tools, verify real free-tier limits, and assemble ready-to-use workflows for any task.",
+  metadataBase: new URL(appUrl),
+  title: {
+    default: siteTitle,
+    template: "%s | StackBot AI",
+  },
+  description: siteDescription,
+  applicationName: "StackBot AI",
+  keywords: [
+    "AI tools",
+    "AI tool directory",
+    "free AI tools",
+    "AI free tier tracker",
+    "AI stack builder",
+    "AI workflow",
+    "StackBot AI",
+  ],
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+    siteName: "StackBot AI",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const themeInitScript = `
