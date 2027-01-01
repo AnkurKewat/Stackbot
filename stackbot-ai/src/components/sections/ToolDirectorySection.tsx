@@ -7,7 +7,8 @@ import { ALL_CATEGORIES, getTools } from "@/lib/data";
 import { EASE_OUT } from "@/lib/motion";
 import type { AiTool, ToolCategory } from "@/types/stackbot";
 import { FreeTierBadge } from "@/components/ui/Badge";
-import { LogoTile } from "@/components/ui/LogoTile";
+import { ToolIcon } from "@/components/ui/ToolIcon";
+import { normalizeToolUrl } from "@/lib/tool-icon";
 
 interface ToolDirectorySectionProps {
   initialTools?: AiTool[];
@@ -217,50 +218,75 @@ export function ToolDirectorySection({
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <AnimatePresence mode="popLayout">
-                {filtered.map((tool) => (
-                  <m.article
-                    key={tool.id}
-                    layout
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2, ease: EASE_OUT }}
-                    className="group flex flex-col justify-between rounded-card border border-line bg-surface p-4 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-line-strong"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <LogoTile brandKey={tool.brandKey} name={tool.name} size="sm" />
-                          <div className="min-w-0">
-                            <h3 className="truncate text-sm font-semibold text-ink">{tool.name}</h3>
-                            <span className="font-mono text-[11px] text-muted">{tool.category}</span>
+                {filtered.map((tool) => {
+                  const safeUrl = normalizeToolUrl(tool.url);
+                  return (
+                    <m.article
+                      key={tool.id}
+                      layout
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2, ease: EASE_OUT }}
+                      className="group flex flex-col justify-between rounded-card border border-line bg-surface p-4 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-line-strong"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <ToolIcon
+                              name={tool.name}
+                              url={safeUrl}
+                              brandKey={tool.brandKey}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <h3 className="truncate text-sm font-semibold text-ink">
+                                {safeUrl ? (
+                                  <a
+                                    href={safeUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="transition-colors hover:underline"
+                                  >
+                                    {tool.name}
+                                  </a>
+                                ) : (
+                                  tool.name
+                                )}
+                              </h3>
+                              <span className="font-mono text-[11px] text-muted">{tool.category}</span>
+                            </div>
                           </div>
+
+                          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs tabular-nums text-muted">
+                            <Star className="h-3.5 w-3.5 text-ink" strokeWidth={1.5} aria-hidden="true" />
+                            {tool.rating.toFixed(1)}
+                          </span>
                         </div>
 
-                        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs tabular-nums text-muted">
-                          <Star className="h-3.5 w-3.5 text-ink" strokeWidth={1.5} aria-hidden="true" />
-                          {tool.rating.toFixed(1)}
-                        </span>
+                        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-muted">{tool.tagline}</p>
                       </div>
 
-                      <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-muted">{tool.tagline}</p>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
-                      <FreeTierBadge status={tool.freeTierStatus} label={tool.freeTierLabel} />
-                      <a
-                        href={tool.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open ${tool.name} website`}
-                        className="inline-flex min-h-[32px] items-center gap-1 font-mono text-xs text-muted transition-colors duration-150 hover:text-ink"
-                      >
-                        Site
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                      </a>
-                    </div>
-                  </m.article>
-                ))}
+                      <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
+                        <FreeTierBadge status={tool.freeTierStatus} label={tool.freeTierLabel} />
+                        {safeUrl && (
+                          <a
+                            href={safeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`Visit ${tool.name} website`}
+                            className="inline-flex min-h-[32px] items-center gap-1 font-mono text-xs text-muted transition-colors duration-150 hover:text-ink"
+                          >
+                            Visit
+                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </m.article>
+                  );
+                })}
               </AnimatePresence>
             </div>
           </div>

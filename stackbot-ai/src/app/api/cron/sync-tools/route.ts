@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { getToolIconUrl, normalizeToolUrl } from "@/lib/tool-icon";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -45,29 +46,16 @@ function slugify(value: string): string {
 }
 
 function normalizeUrl(value: string | null | undefined): string {
-  if (!value) return "";
+  const normalized = normalizeToolUrl(value);
+  if (!normalized) return "";
   try {
-    const parsed = new URL(value.trim());
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+    const parsed = new URL(normalized);
     const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
     const pathname = parsed.pathname.replace(/\/+$/, "");
     return `${host}${pathname}${parsed.search}`.toLowerCase();
   } catch {
     return "";
   }
-}
-
-function validHttpUrl(primary: string | null | undefined, fallback: string): string {
-  const candidate = (primary ?? "").trim();
-  try {
-    const parsed = new URL(candidate);
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-      return parsed.toString().slice(0, 255);
-    }
-  } catch {
-    // fall through to fallback
-  }
-  return fallback.slice(0, 255);
 }
 
 async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: number): Promise<Response> {
@@ -211,10 +199,11 @@ export async function GET(req: Request) {
     for (const repo of candidates) {
       const name = String(repo.name ?? "").trim().slice(0, 150);
       const slug = slugify(name);
-      const websiteUrl = validHttpUrl(repo.homepage, repo.html_url);
+      const normalizedUrl = normalizeToolUrl(repo.homepage) ?? normalizeToolUrl(repo.html_url);
+      const websiteUrl = normalizedUrl ? normalizedUrl.slice(0, 255) : "";
       const normUrl = normalizeUrl(websiteUrl);
 
-      if (!name || !slug || !normUrl) {
+      if (!name || !slug || !normalizedUrl || !normUrl || normalizedUrl.length > 255) {
         skipped += 1;
         continue;
       }
@@ -223,6 +212,9 @@ export async function GET(req: Request) {
         skipped += 1;
         continue;
       }
+
+      // Resolved for observability/logging; current MySQL tools table has no icon_url/logo_url columns.
+      const iconUrl = getToolIconUrl(normalizedUrl, slug);
 
       const tagline = (
         repo.description || `Open-source AI tool (${repo.stargazers_count} GitHub stars)`
@@ -263,7 +255,7 @@ export async function GET(req: Request) {
         added += 1;
         existingSlugs.add(slug);
         existingUrls.add(normUrl);
-        console.info(`[cron:sync-tools] added slug=${slug}`);
+        console.info(`[cron:sync-tools] added slug=${slug} url=${websiteUrl} icon=${iconUrl ?? "none"}`);
       } else if (createRes.status === 409) {
         skipped += 1;
         existingSlugs.add(slug);

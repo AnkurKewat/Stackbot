@@ -96,6 +96,11 @@ const BRANDS: Record<string, BrandRecord> = {
   },
 };
 
+export function hasBrandIcon(brandKey?: string): boolean {
+  if (!brandKey) return false;
+  return Boolean(BRANDS[brandKey.toLowerCase()]);
+}
+
 interface LogoTileProps {
   brandKey: string;
   name?: string;

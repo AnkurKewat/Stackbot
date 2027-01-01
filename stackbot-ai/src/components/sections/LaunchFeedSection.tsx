@@ -2,11 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { m } from "framer-motion";
-import { getLaunches } from "@/lib/data";
+import { ArrowUpRight } from "lucide-react";
+import { getLaunches, getTools } from "@/lib/data";
 import { REVEAL_VIEWPORT, sectionReveal } from "@/lib/motion";
+import { normalizeToolUrl } from "@/lib/tool-icon";
 import type { LaunchFeedItem, ToolCategory } from "@/types/stackbot";
 import { FreeTierBadge, NewBadge } from "@/components/ui/Badge";
-import { LogoTile } from "@/components/ui/LogoTile";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { Tabs, type TabOption } from "@/components/ui/Tabs";
 
 type FeedFilter = "All" | ToolCategory;
@@ -30,6 +32,14 @@ export function LaunchFeedSection({
     () => (initialLaunches && initialLaunches.length > 0 ? initialLaunches : getLaunches()),
     [initialLaunches]
   );
+  const localUrlByName = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const t of getTools()) {
+      const normalized = normalizeToolUrl(t.url);
+      if (normalized) map.set(t.name.toLowerCase(), normalized);
+    }
+    return map;
+  }, []);
   const [filter, setFilter] = useState<FeedFilter>("All");
 
   const visible = useMemo(() => {
@@ -70,39 +80,66 @@ export function LaunchFeedSection({
           </div>
 
           <ul className="divide-y divide-line">
-            {visible.map((item) => (
-              <m.li
-                key={item.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.25 }}
-                className="grid items-center gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-surface-muted/50 md:grid-cols-12"
-              >
-                <div className="flex items-center gap-3 md:col-span-4">
-                  <LogoTile brandKey={item.brandKey} name={item.name} size="sm" />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="truncate text-sm font-medium text-ink">{item.name}</span>
-                      {item.isNew && <NewBadge />}
+            {visible.map((item) => {
+              const safeUrl = normalizeToolUrl(
+                item.url ?? localUrlByName.get(item.name.toLowerCase())
+              );
+              return (
+                <m.li
+                  key={item.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.25 }}
+                  className="grid items-center gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-surface-muted/50 md:grid-cols-12"
+                >
+                  <div className="flex items-center gap-3 md:col-span-4">
+                    <ToolIcon
+                      name={item.name}
+                      url={safeUrl}
+                      brandKey={item.brandKey}
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        {safeUrl ? (
+                          <a
+                            href={safeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex min-w-0 items-center gap-1 text-sm font-medium text-ink transition-colors hover:underline"
+                          >
+                            <span className="truncate">{item.name}</span>
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 shrink-0 text-muted"
+                              strokeWidth={1.5}
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          <span className="truncate text-sm font-medium text-ink">{item.name}</span>
+                        )}
+                        {item.isNew && <NewBadge />}
+                      </div>
+                      <span className="font-mono text-[11px] text-muted">launched {item.launchedAgo}</span>
                     </div>
-                    <span className="font-mono text-[11px] text-muted">launched {item.launchedAgo}</span>
                   </div>
-                </div>
 
-                <p className="text-sm text-muted md:col-span-4">{item.description}</p>
+                  <p className="text-sm text-muted md:col-span-4">{item.description}</p>
 
-                <div className="flex items-center gap-2 md:col-span-2">
-                  <span className="rounded-control border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
-                    {item.category}
-                  </span>
-                </div>
+                  <div className="flex items-center gap-2 md:col-span-2">
+                    <span className="rounded-control border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
+                      {item.category}
+                    </span>
+                  </div>
 
-                <div className="flex flex-col items-start gap-1 md:col-span-2 md:items-end">
-                  <FreeTierBadge status={item.freeTierStatus} />
-                  <span className="font-mono text-[11px] text-muted">{item.limitText}</span>
-                </div>
-              </m.li>
-            ))}
+                  <div className="flex flex-col items-start gap-1 md:col-span-2 md:items-end">
+                    <FreeTierBadge status={item.freeTierStatus} />
+                    <span className="font-mono text-[11px] text-muted">{item.limitText}</span>
+                  </div>
+                </m.li>
+              );
+            })}
           </ul>
         </div>
       </div>

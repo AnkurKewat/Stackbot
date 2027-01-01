@@ -5,6 +5,7 @@ import type {
   ToolCategory,
 } from "@/types/stackbot";
 import { getLaunches, getTools } from "@/lib/data";
+import { getToolIconUrl, normalizeToolUrl } from "@/lib/tool-icon";
 
 export interface BackendToolRecord {
   id: number;
@@ -127,17 +128,6 @@ function mapPricing(tier: string, startingPrice?: string | null): {
   }
 }
 
-function safeHttpUrl(raw?: string | null): string {
-  if (!raw) return "#";
-  try {
-    const u = new URL(raw);
-    if (u.protocol === "http:" || u.protocol === "https:") return u.toString();
-  } catch {
-    // ignore invalid URL
-  }
-  return "#";
-}
-
 function formatVerifiedTimestamp(iso?: string): string {
   if (!iso) return "Synced today";
   const d = new Date(iso);
@@ -181,26 +171,29 @@ export function mapBackendToolsToStackBot(records: BackendToolRecord[]): LiveToo
       SLUG_BRAND_ALIASES[slugLower] ??
       slugLower;
 
-    return {
-      id: localMatch?.id ?? row.slug,
-      slug: row.slug,
-      name: row.name,
-      brandKey,
-      tagline: row.tagline || row.best_for || row.description || "AI productivity tool",
-      category,
-      rating: localMatch?.rating ?? (row.is_featured ? 4.8 : 4.6),
-      freeTierStatus: pricing.status,
-      freeTierLabel: pricing.label,
-      freeLimitSummary:
-        row.free_tier_limits || localMatch?.freeLimitSummary || "Check provider plan details",
-      resets: localMatch?.resets ?? (pricing.status === "paid_only" ? "Paid plan" : "Monthly / Daily"),
-      creditCardRequired:
-        localMatch?.creditCardRequired ?? (pricing.status === "paid_only"),
-      lastVerified: formatVerifiedTimestamp(row.created_at),
-      monthlyPrice: row.starting_price || localMatch?.monthlyPrice || "$0 free tier",
-      monthlyCostNumber: pricing.costNumber,
-      url: safeHttpUrl(row.website_url) !== "#" ? safeHttpUrl(row.website_url) : (localMatch?.url ?? "#"),
-    };
+      const normalizedUrl =
+        normalizeToolUrl(row.website_url) ?? normalizeToolUrl(localMatch?.url) ?? "";
+      return {
+        id: localMatch?.id ?? row.slug,
+        slug: row.slug,
+        name: row.name,
+        brandKey,
+        tagline: row.tagline || row.best_for || row.description || "AI productivity tool",
+        category,
+        rating: localMatch?.rating ?? (row.is_featured ? 4.8 : 4.6),
+        freeTierStatus: pricing.status,
+        freeTierLabel: pricing.label,
+        freeLimitSummary:
+          row.free_tier_limits || localMatch?.freeLimitSummary || "Check provider plan details",
+        resets: localMatch?.resets ?? (pricing.status === "paid_only" ? "Paid plan" : "Monthly / Daily"),
+        creditCardRequired:
+          localMatch?.creditCardRequired ?? (pricing.status === "paid_only"),
+        lastVerified: formatVerifiedTimestamp(row.created_at),
+        monthlyPrice: row.starting_price || localMatch?.monthlyPrice || "$0 free tier",
+        monthlyCostNumber: pricing.costNumber,
+        url: normalizedUrl,
+        iconUrl: getToolIconUrl(normalizedUrl, brandKey),
+      };
   });
 
   // Build launch feed: newest auto-discovered tools first, followed by curated launch feed
@@ -226,13 +219,21 @@ export function mapBackendToolsToStackBot(records: BackendToolRecord[]): LiveToo
         isNew: true,
         freeTierStatus: pricing.status,
         limitText: row.free_tier_limits || row.starting_price || pricing.label,
+        url: normalizeToolUrl(row.website_url) ?? normalizeToolUrl(localMatch?.url) ?? undefined,
       };
     });
 
   const seenNames = new Set(discovered.map((d) => d.name.toLowerCase()));
   const launches = [
     ...discovered,
-    ...localLaunches.filter((l) => !seenNames.has(l.name.toLowerCase())),
+    ...localLaunches
+      .filter((l) => !seenNames.has(l.name.toLowerCase()))
+      .map((l) => {
+        const localMatch =
+          localBySlug.get(l.brandKey.toLowerCase()) || localByName.get(l.name.toLowerCase());
+        const resolvedUrl = normalizeToolUrl(l.url ?? localMatch?.url);
+        return resolvedUrl ? { ...l, url: resolvedUrl } : l;
+      }),
   ];
 
   return {

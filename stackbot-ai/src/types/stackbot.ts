@@ -27,6 +27,7 @@ export interface AiTool {
   monthlyPrice: string;
   monthlyCostNumber: number;
   url: string;
+  iconUrl?: string | null;
 }
 
 export interface StackNode {
@@ -55,4 +56,5 @@ export interface LaunchFeedItem {
   isNew: boolean;
   freeTierStatus: FreeTierStatus;
   limitText: string;
+  url?: string;
 }
