@@ -2724,5 +2724,63 @@
     "task_slugs": [
       "coding"
     ]
+  },
+  {
+    "id": 90,
+    "name": "skydive-sdk",
+    "slug": "skydive-sdk",
+    "tagline": "Run ChatGPT's Skydive computer-use client against your own local server: proof of concept with Python SDK, MCP server, s",
+    "description": "Run ChatGPT's Skydive computer-use client against your own local server: proof of concept with Python SDK, MCP server, screen and voice capture, and any vision model. No ChatGPT login.",
+    "website_url": "https://github.com/vibheksoni/skydive-sdk",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2027-01-02T08:48:34.742Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 63+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Cape-Canaveral-AutoResearch-Hub",
+    "slug": "cape-canaveral-autoresearch-hub",
+    "tagline": "[One Person Lab] A lightweight research workflow exploring solo-to-multi-agent collaboration and task orchestration.",
+    "description": "[One Person Lab] A lightweight research workflow exploring solo-to-multi-agent collaboration and task orchestration.",
+    "website_url": "https://github.com/ZhangqiJiang07/Cape-Canaveral-AutoResearch-Hub",
+    "pricing_tier": "open_source",
+    "free_tier_limits": "Open-source (free to self-host or use locally)",
+    "starting_price": "$0",
+    "best_for": "Developers and AI builders exploring open-source tools",
+    "status": "published",
+    "source": "github-discovery",
+    "created_at": "2027-01-02T08:48:34.742Z",
+    "is_featured": false,
+    "pros": [
+      "Open-source on GitHub",
+      "Gained 31+ stars recently"
+    ],
+    "cons": [
+      "Newly discovered — review documentation and setup requirements"
+    ],
+    "tasks": [
+      "Coding & Software Dev"
+    ],
+    "task_slugs": [
+      "coding"
+    ]
   }
 ]
